@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hope Humanity Trust Organization (HHTO)</title>
+  <link rel="icon" type="image/png" href="images/hhto-logo.png" />
+
+  <style>
+    :root {
+      --navy: #0a1f44;
+      --navy-mid: #143266;
+      --red: #c8102e;
+      --red-dark: #9e0c24;
+      --page-bg: #eef2f6;
+      --surface: #f8fafc;
+      --card: #ffffff;
+      --ink: #1b2430;
+      --muted: #4b5563;
+      --border: #d5dce6;
+      --shadow: 0 6px 20px rgba(10, 31, 68, 0.08);
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background-color: var(--page-bg);
+      line-height: 1.6;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: var(--card);
+      border-bottom: 3px solid var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(10, 31, 68, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--navy);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      font-size: 0.73rem;
+      color: var(--red);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--navy);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--page-bg);
+    }
+
+    .nav-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    /* Tab Sections */
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(160deg, #071633 0%, #0d2754 60%, #153973 100%);
+      color: #ffffff;
+      padding: 4.5rem 1.25rem 5rem;
+      text-align: center;
+      border-bottom: 4px solid var(--red);
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-tagline {
+      color: #ff6b81;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: #e2e8f0;
+      font-size: 1.02rem;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.72rem 1.45rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-red:hover {
+      background: var(--red-dark);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.75);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-mid);
+    }
+
+    /* Bands & Containers */
+    .band {
+      padding: 3rem 1.25rem;
+    }
+
+    .band-slate {
+      background: #e4eaf2;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .band-light {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.75rem;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    /* Stats Grid */
+    .stats-wrap {
+      margin-top: -2.25rem;
+      padding: 0 1.25rem 2.5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stats-label {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      margin-bottom: 0.75rem;
+    }
+
+    .stats-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-top: 4px solid var(--red);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card .num {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-card .label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .stats-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+
+    /* Cards */
+    .about-card {
+      background: var(--card);
+      border-left: 5px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .about-card p {
+      margin-bottom: 0.9rem;
+      color: var(--ink);
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .vm-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--navy);
+    }
+
+    .vm-card.mission {
+      border-top-color: var(--red);
+    }
+
+    .vm-card h3 {
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    .vm-card p {
+      color: var(--muted);
+    }
+
+    /* SDGs */
+    .sdg-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .sdg-pill {
+      background: var(--navy);
+      color: #ffffff;
+      border-left: 5px solid var(--red);
+      padding: 0.65rem 1.15rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(10, 31, 68, 0.14);
+    }
+
+    /* Programs & Feature Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(10, 31, 68, 0.05);
+    }
+
+    .info-card h3 {
+      color: var(--navy);
+      font-size: 1.12rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e4eaf2;
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.65rem;
+    }
+
+    /* Report Download Banner */
+    .report-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, #153973 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+      border-left: 6px solid var(--red);
+    }
+
+    .report-banner h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .report-banner p {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      max-width: 620px;
+    }
+
+    /* Timeline Table */
+    .timeline-list {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+    }
+
+    .timeline-date {
+      font-weight: 700;
+      color: var(--red);
+      font-size: 0.9rem;
+    }
+
+    .timeline-body strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .timeline-body span {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Media Gallery Placeholder */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .photo-slot {
+      background: #dce3ec;
+      border: 2px dashed #9aa8bc;
+      border-radius: var(--radius);
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      color: var(--navy);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Donations & Forms */
+    .tier-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin: 1rem 0;
+    }
+
+    .tier-btn {
+      padding: 0.6rem 1.1rem;
+      border: 2px solid var(--navy);
+      background: var(--card);
+      color: var(--navy);
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tier-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #b8c4d4;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      margin-bottom: 0.85rem;
+      background: #ffffff;
+    }
+
+    /* Contact Grid */
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--red);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(10, 31, 68, 0.05);
+    }
+
+    .contact-card h3 {
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .contact-card p,
+    .contact-card a {
+      color: var(--muted);
+      font-size: 0.94rem;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .contact-card a:hover {
+      color: var(--red);
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #dbe4f0;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      font-size: 0.88rem;
+      margin-top: 2rem;
+    }
+
+    footer strong {
+      color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+      .stats-wrap {
+        margin-top: 1.25rem;
+      }
+      .stats-label {
+        color: var(--navy);
+      }
+    }
+    /* Photo Gallery & Impact Cards from impact.html */
+.impact-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 18px 0 28px;
+}
+.impact-stat-box {
+  background: #14275F;
+  color: #fff;
+  border-left: 4px solid #C8102E;
+  padding: 18px 16px;
+  border-radius: 6px;
+}
+.impact-stat-box b {
+  display: block;
+  font-size: 30px;
+  color: #C9A227;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.impact-stat-box span {
+  font-size: 13.5px;
+  opacity: 0.95;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+.photo-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  border-top: 4px solid #14275F;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.photo-card.red-top {
+  border-top-color: #C8102E;
+}
+.photo-card img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  display: block;
+}
+.photo-card-body {
+  padding: 14px 16px;
+}
+.photo-card-body h4 {
+  margin: 0 0 6px;
+  color: #14275F;
+  font-size: 16px;
+}
+.photo-card-body p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #4b5563;
+  line-height: 1.5;
+}
+.sdg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.sdg-badge {
+  color: #fff;
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+/* Clickable Photo Lightbox */
+.photo-card img {
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.photo-card img:hover {
+  opacity: 0.92;
+  transform: scale(1.01);
+}
+.lightbox-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.92);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+}
+.lightbox-overlay.active {
+  display: flex;
+}
+.lightbox-overlay img {
+  max-width: 92vw;
+  max-height: 82vh;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  object-fit: contain;
+}
+.lightbox-caption {
+  color: #f1f5f9;
+  font-size: 14px;
+  margin-top: 12px;
+  text-align: center;
+  max-width: 720px;
+}
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 26px;
+  color: #fff;
+  font-size: 36px;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+}
+/* About Hover Dropdown */
+.nav-dropdown {
+  position: relative;
+  display: inline-block;
+}
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #ffffff;
+  min-width: 170px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  border-top: 3px solid #14275F;
+  padding: 6px 0;
+  z-index: 1000;
+}
+.nav-dropdown:hover .dropdown-menu {
+  display: block;
+}
+.dropdown-menu a {
+  display: block;
+  padding: 10px 16px;
+  color: #14275F;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dropdown-menu a:hover {
+  background: #f1f5f9;
+  color: #C8102E;
+}
+.bio-details {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .bio-details summary {
+    cursor: pointer;
+    color: #C8102E;
+    font-weight: 600;
+    list-style: none;
+    margin-top: 8px;
+  }
+  .bio-details summary::-webkit-details-marker {
+    display: none;
+  }
+  .bio-details summary::after {
+    content: "Read more...";
+  }
+  .bio-details[open] summary::after {
+    content: "Show less";
+  }
+  .bio-details p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="openTab('home')">
+        <img src="logo.jpeg" alt="HHTO Logo" />
+        <div class="brand-text">
+          <strong>Hope Humanity Trust Organization</strong>
+          <span>Takaba, Mandera County, Kenya</span>
+        </div>
+      </div>
+
+   <nav>
+         <button class="nav-btn active" onclick="openTab('home')">Home</button>
+        <div class="nav-dropdown">
+          <button class="nav-btn" onclick="openTab('about')">Who We Are &#9662;</button>
+          <div class="dropdown-menu">
+            <a href="#" onclick="openTab('about'); return false;">About Us</a>
+            <a href="#" onclick="openTab('team'); return false;">Our Team</a>
+          </div>
+        </div>
+          <button class="nav-btn" onclick="openTab('programs')">What We Do</button>
+          <button class="nav-btn" onclick="openTab('impact')">Impact &amp; Media</button>
+          <button class="nav-btn" onclick="openTab('involved')">Get Involved</button>
+          <button class="nav-btn" onclick="openTab('contact')">Contact</button>
+        </nav>
+    </div>
+  </header>
+
+  <!-- HOME (Hero + 2026 Impact Numbers + About + Vision/Mission + SDGs) -->
+  <section id="home" class="tab-section active">
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-badge">REGISTERED CBO | REG. NO. DSD/9/39/02/157043</div>
+        <h1>Hope Humanity Trust Organization</h1>
+        <div class="hero-tagline">Where Humanity Stands, Hope Rises</div>
+        <p>We work with schools, youth, and families in Takaba and Mandera County on education, tree planting, and community protection.</p>
+        <div class="hero-actions">
+          <button class="btn btn-red" onclick="openTab('impact')">View 2026 Impact Report</button>
+          <button class="btn btn-outline-light" onclick="openTab('involved')">Get Involved</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impact Numbers Bar (Controlled by JS config below for easy editing later) -->
+    <div class="stats-wrap">
+      <div class="stats-label">2026 Impact at a Glance</div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="num" id="stat-1-num">700+</div>
+          <div class="label" id="stat-1-label">Youth Mentored</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="stat-2-num">500+</div>
+          <div class="label" id="stat-2-label">Grade 10 Students Guided</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="stat-3-num">14</div>
+          <div class="label" id="stat-3-label">2026 Projects Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="stat-4-num">10,000+</div>
+          <div class="label" id="stat-4-label">Trees Planted to Date</div>
+        </div>
+      </div>
+      <p class="stats-note">Verified figures from the HHTO 2026 Impact Report (Updated December 2026).</p>
+    </div>
+<!-- Evergreen Core Focus + Call to Action -->
+  <div class="band band-light">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Core Focus</h2>
+        <p>Community-led initiatives creating lasting change across Takaba and Mandera County.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 36px;">
+        <div class="about-card" style="margin: 0;">
+          <h3 style="color: #14275F; margin-top: 0;">Education &amp; Mentorship</h3>
+          <p style="font-size: 14px; color: #4b5563;">We mentor students in local schools on study habits, discipline, and career paths.</p>
+        </div>
+        <div class="about-card" style="margin: 0;">
+          <h3 style="color: #14275F; margin-top: 0;">Climate &amp; Environment</h3>
+          <p style="font-size: 14px; color: #4b5563;">We organize tree planting and town clean-ups to protect our local environment.</p>
+        </div>
+        <div class="about-card" style="margin: 0;">
+          <h3 style="color: #14275F; margin-top: 0;">Protection &amp; Inclusion</h3>
+          <p style="font-size: 14px; color: #4b5563;">We stand against GBV, support families in need, and speak up for equal rights.</p>
+        </div>
+      </div>
+
+      <div style="background: #14275F; color: #fff; border-radius: 8px; padding: 32px 24px; text-align: center; border-left: 5px solid #C8102E;">
+        <h3 style="margin: 0 0 8px; font-size: 22px;">Help Us Reach More Families</h3>
+        <p style="margin: 0 0 18px; opacity: 0.92; font-size: 15px;">Want to volunteer, partner with us, or support a project in Takaba? Reach out.</p>
+        <button class="btn btn-red" onclick="openTab('involved')">Get Involved</button>
+      </div>
+    </div>
+  </div>
+    
+  </section>
+<!-- About + Vision & Mission -->
+ <section id="about" class="tab-section">
+    <div class="band band-light">
+      <div class="container">
+        <div class="section-title">
+          <h2>About HHTO</h2>
+          <p>A community-based organization working directly with families and youth in Takaba, Mandera County.</p>
+        </div>
+
+        <div class="about-card">
+          <p>Hope Humanity Trust Organization (HHTO) is a registered Community-Based Organization (CBO) headquartered in Takaba, Mandera West Constituency, Mandera County, Kenya.</p>
+          <p>We started to respond to everyday challenges in our own community—helping students stay focused in school, planting trees to care for our land, and supporting families in need. We work alongside local schools, elders, and youth to run practical projects that make a real difference on the ground.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="vm-card">
+            <h3>Our Vision</h3>
+            <p>A community in Takaba and Mandera County where every family is safe, every child has a fair shot at education, and people look out for one another.</p>
+          </div>
+          <div class="vm-card mission">
+            <h3>Our Mission</h3>
+            <p>To support our community through school mentorship, tree planting, town clean-ups, and standing up for families and equal rights.</p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UN SDGs -->
+    <div class="band band-slate">
+      <div class="container">
+        <div class="section-title">
+          <h2>UN Sustainable Development Goals (SDGs)</h2>
+          <p>Our local initiatives in Takaba and Mandera County contribute directly to five global development goals.</p>
+        </div>
+        <div class="sdg-grid">
+          <div class="sdg-pill">SDG 4: Quality Education</div>
+          <div class="sdg-pill">SDG 5: Gender Equality</div>
+          <div class="sdg-pill">SDG 13: Climate Action</div>
+          <div class="sdg-pill">SDG 16: Peace, Justice &amp; Strong Institutions</div>
+          <div class="sdg-pill">SDG 17: Partnerships for the Goals</div>
+        </div>
+      </div>
+    </div>
+   <!-- Our Team -->
+<!-- Our Team -->
+</section>
+
+<<section id="team" class="tab-section">
+  <div class="band band-light">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Team</h2>
+        <p>Meet the team leading our work on the ground in Takaba.</p>
+      </div>
+
+      <!-- Row 1: CEO / Chairperson & Chairlady -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; margin-bottom: 28px;">
+
+        <!-- Executive 1: CEO / Chairperson -->
+        <div class="about-card" style="margin: 0; text-align: center; padding: 36px 32px;">
+          <img src="images/ceo.jpeg" alt="Ali Ahmed Sheikh" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; margin: 0 auto 18px; border: 4px solid #C8102E; display: block;">
+          <h3 style="margin: 0 0 6px; color: #14275F; font-size: 21px;">Ali Ahmed Sheikh</h3>
+          <p style="margin: 0 0 14px; font-size: 14px; color: #C8102E; font-weight: 600;">Chairperson &amp; Founder / CEO</p>
+          <p style="margin: 0 0 8px; font-size: 14px; color: #475569; line-height: 1.6;">
+  Ali Ahmed Sheikh founded Hope Humanity Trust Organization (HHTO) and serves as its Chairperson and CEO. He leads the organization's day-to-day direction, community outreach, and partnerships across Mandera County.
+</p>
+<details class="bio-details" style="margin: 0; font-size: 14px; color: #475569; line-height: 1.6;">
+  <summary></summary>
+  <p style="margin: 0;">
+    He started HHTO to respond directly to challenges he saw in his own community, from supporting students and girls' education to tree planting, peacebuilding, and helping families in need. Working alongside local schools, elders, and partner organizations, he focuses on practical, honest leadership that gives young people and women real opportunities to thrive.
+  </p>
+</details>
+          </p>
+        </div>
+
+        <!-- Executive 2: Chairlady (Placeholder) -->
+        <div class="about-card" style="margin: 0; text-align: center; padding: 36px 32px;">
+         <img src="images/chairlady.jpeg" alt="Chairlady Name" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; margin: 0 auto 18px; border: 4px solid #C8102E; display: block;">
+          <h3 style="margin: 0 0 6px; color: #14275F; font-size: 21px;">Meimuna Ali Ibrahim</h3>
+          <p style="margin: 0 0 14px; font-size: 14px; color: #C8102E; font-weight: 600;">Chairlady</p>
+          <p style="margin: 0 0 8px; font-size: 14px; color: #475569; line-height: 1.6;">
+  Meimuna Ali Ibrahim is the Chairlady of Hope Humanity Trust Organization (HHTO). She helps guide the organization's direction and makes sure our work stays fair, open, and focused on the people we serve.
+</p>
+<details class="bio-details" style="margin: 0; font-size: 14px; color: #475569; line-height: 1.6;">
+  <summary></summary>
+  <p style="margin: 0;">
+    She works closely with the executive team to support women's leadership, youth programs, and families in need across Takaba and Mandera County. Her focus is making sure local voices, especially women and young people, are heard when decisions are made and projects are planned.
+  </p>
+</details>
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Row 2: Program Officer / Vice Chairman & Treasurer -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; margin-bottom: 28px;">
+
+        <!-- Executive 3: Shukri -->
+        <div class="about-card" style="margin: 0; text-align: center; padding: 32px 28px;">
+          <img src="images/shukri.jpeg" alt="Shukri Ibrahim Mahomed" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; margin: 0 auto 16px; border: 3px solid #C8102E; display: block;">
+          <h3 style="margin: 0 0 6px; color: #14275F; font-size: 19px;">Shukri Ibrahim Mahomed</h3>
+          <p style="margin: 0 0 12px; font-size: 14px; color: #C8102E; font-weight: 600;">Program Officer &amp; Vice Chairman</p>
+         <p style="margin: 0 0 8px; font-size: 14px; color: #475569; line-height: 1.6;">
+  Shukri Ibrahim Mahomed is the Vice Chairperson and Program Coordinator at HHTO. He organizes our field activities and works with volunteers and community members to keep projects running on schedule.
+</p>
+<details class="bio-details" style="margin: 0; font-size: 14px; color: #475569; line-height: 1.6;">
+  <summary></summary>
+  <p style="margin: 0;">
+    From planning school mentorship visits to following up on community events, he coordinates the teamwork that turns ideas into action on the ground. As Vice Chairperson, he also supports the executive team in planning future programs and making sure every project meets real local needs.
+  </p>
+</details>
+          </p>
+        </div>
+
+        <!-- Executive 4: Muna -->
+        <div class="about-card" style="margin: 0; text-align: center; padding: 32px 28px;">
+         <img src="images/muna.jpeg" alt="Muna Abdirahman Abass" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; margin: 0 auto 16px; border: 3px solid #C8102E; display: block;">
+          <h3 style="margin: 0 0 6px; color: #14275F; font-size: 19px;">Muna Abdirahman Abass</h3>
+          <p style="margin: 0 0 12px; font-size: 14px; color: #C8102E; font-weight: 600;">Treasurer / Finance Secretary</p>
+         <p style="margin: 0 0 8px; font-size: 14px; color: #475569; line-height: 1.6;">
+  Muna Abdirahman Abass is the Treasurer of HHTO. She oversees our budget, tracks project expenses, and keeps clear financial records so every shilling is accounted for.
+</p>
+<details class="bio-details" style="margin: 0; font-size: 14px; color: #475569; line-height: 1.6;">
+  <summary></summary>
+  <p style="margin: 0;">
+    She works closely with the executive team to prepare financial reports, monitor spending across programs, and maintain transparent records for donors and partners. Her careful oversight helps build trust with the supporters and communities who rely on HHTO.
+  </p>
+</details>
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Row 3: Secretary & Systems / IT Support -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px;">
+
+        <!-- Executive 5: Hudeifa -->
+        <div class="about-card" style="margin: 0; text-align: center; padding: 32px 28px;">
+         <img src="images/hudeifa.jpeg" alt="Hudeifa Hassan Abdullah" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; margin: 0 auto 16px; border: 3px solid #C8102E; display: block;">
+          <h3 style="margin: 0 0 6px; color: #14275F; font-size: 19px;">Hudeifa Hassan Abdullah</h3>
+          <p style="margin: 0 0 12px; font-size: 14px; color: #C8102E; font-weight: 600;">Secretary</p>
+         <p style="margin: 0 0 8px; font-size: 14px; color: #475569; line-height: 1.6;">
+  Hudeifa Hassan Abdullah serves as HHTO's Secretary. He keeps our official records, meeting minutes, and correspondence organized so the team stays aligned and accountable.
+</p>
+<details class="bio-details" style="margin: 0; font-size: 14px; color: #475569; line-height: 1.6;">
+  <summary></summary>
+  <p style="margin: 0;">
+    He coordinates executive meetings, prepares official documents, and manages communication between committee members, volunteers, and outside partners. His work keeps HHTO's decisions clearly documented and ensures day-to-day administration runs smoothly.
+  </p>
+</details>
+          </p>
+        </div>
+
+        <!-- Executive 6: Albashir -->
+        <div class="about-card" style="margin: 0; text-align: center; padding: 32px 28px;">
+          <img src="images/albashir.jpg" alt="Albashir Mahomed" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; margin: 0 auto 16px; border: 3px solid #C8102E; display: block;">
+          <h3 style="margin: 0 0 6px; color: #14275F; font-size: 19px;">Albashir Mahomed</h3>
+          <p style="margin: 0 0 12px; font-size: 14px; color: #C8102E; font-weight: 600;">Systems &amp; IT Support</p>
+         <p style="margin: 0 0 8px; font-size: 14px; color: #475569; line-height: 1.6;">
+  Albashir Mahomed handles Systems &amp; IT Support at HHTO. He manages the organization's website, digital records, and technical tools to keep the team connected and running smoothly.
+</p>
+<details class="bio-details" style="margin: 0; font-size: 14px; color: #475569; line-height: 1.6;">
+  <summary></summary>
+  <p style="margin: 0;">
+    He looks after HHTO's online presence and helps organize digital files so our work and impact are easy for partners, donors, and the public to find. Whenever the team needs technical troubleshooting or practical digital solutions, he provides hands-on support.
+  </p>
+</details>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+  
+          <!-- PROGRAMS (Evergreen core pillars - no year-locked stats) -->
+  <section id="programs" class="tab-section">
+    <div class="band">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Programs</h2>
+          <p>The six main areas we work on in Takaba and Mandera County.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="info-card">
+            <div class="tag">Core Pillar</div>
+            <h3>Education &amp; Mentorship</h3>
+           <p>We visit local schools to mentor students on discipline, confidence, study habits, and choosing future careers.</p>
+          </div>
+
+          <div class="info-card">
+            <div class="tag">Core Pillar</div>
+            <h3>Youth Leadership &amp; Engagement</h3>
+            <p>We work with student clubs and youth groups to train young leaders and get them involved in local projects.</p>
+          </div>
+
+          <div class="info-card">
+            <div class="tag">Core Pillar</div>
+            <h3>Climate &amp; Environment</h3>
+            <p>We run tree planting days and town clean-ups, help care for public spaces, and involve youth in protecting our land.</p>
+          </div>
+
+          <div class="info-card">
+            <div class="tag">Core Pillar</div>
+            <h3>Community Welfare &amp; Inclusion</h3>
+           <p>We organize food drives for families in need and make sure people with disabilities and overlooked groups are included and supported.</p>
+          </div>
+
+          <div class="info-card">
+            <div class="tag">Core Pillar</div>
+            <h3>Gender Equality &amp; GBV Prevention</h3>
+           <p>We train young people to speak up against gender-based violence, share health information with families, and support women's leadership.</p>
+          </div>
+
+          <div class="info-card">
+            <div class="tag">Core Pillar</div>
+            <h3>Youth Sports, Peace &amp; Cohesion</h3>
+            <p>We host local sports tournaments to bring youth together, build teamwork, encourage talent, and keep peace in the community.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT & MEDIA (Download PDF + Timeline + Photo Slots) -->
+  <section id="impact" class="tab-section">
+    <div class="band">
+      <div class="container">
+        <div class="report-banner">
+          <div>
+            <h3>2026 Annual Impact Report</h3>
+            <p>Download the complete 10-page report detailing all 14 completed projects, mentorship outreach, policy engagements, and community photos.</p>
+          </div>
+          <a href="HHTO_Impact_Report_2026_Updated.pdf" target="_blank" class="btn btn-red">Download 2026 Report (PDF)</a>
+        </div>
+<!-- 2026 Impact Numbers -->
+<div class="impact-stats-grid">
+  <div class="impact-stat-box"><b>700+</b><span>young people reached directly through mentorship</span></div>
+  <div class="impact-stat-box"><b>500+</b><span>Grade 10 students guided on pathways &amp; careers</span></div>
+  <div class="impact-stat-box"><b>150+</b><span>people helped through aid and support</span></div>
+  <div class="impact-stat-box"><b>10,000+</b><span>trees planted to date</span></div>
+  <div class="impact-stat-box"><b>120</b><span>youth reached with GBV &amp; ASRHR awareness</span></div>
+  <div class="impact-stat-box"><b>14</b><span>projects and activities completed in 2026</span></div>
+</div>
+
+<!-- Education & Youth Leadership Gallery -->
+<h3 style="margin-top: 28px; color: #14275F;">Education &amp; Youth Leadership</h3>
+<div class="photo-grid">
+  <div class="photo-card">
+    <img src="images/facilitator.jpg" alt="HHTO facilitator speaking to learners">
+    <div class="photo-card-body">
+      <h4>School Mentorship Sessions</h4>
+      <p>Sessions on character, discipline, and self-belief at Al-Huda Integrated Academy, Umar Faruq Integrated Academy, and Mandera D.E.B Primary School.</p>
+    </div>
+  </div>
+  <div class="photo-card">
+    <img src="images/girls-session.jpg" alt="HHTO volunteer addressing girls during mentorship">
+    <div class="photo-card-body">
+      <h4>Grade 10 Pathways Programme</h4>
+      <p>Guided more than 500 Grade 10 students on academic pathways, career choices, and goal setting between May and July 2026.</p>
+    </div>
+  </div>
+  <div class="photo-card">
+    <img src="images/macsa.jpg" alt="HHTO volunteers and participants at MACSA youth event">
+    <div class="photo-card-body">
+      <h4>Youth Leadership with MACSA</h4>
+      <p>Mentorship and engagement with the Mandera County Students' Association, followed by Transformative Leadership Training.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Protection, Welfare & Inclusion Gallery -->
+<h3 style="margin-top: 28px; color: #14275F;">Protection, Welfare &amp; Inclusion</h3>
+<div class="photo-grid">
+  <div class="photo-card red-top">
+    <img src="images/gbv-awareness.jpg" alt="Community members receiving GBV awareness materials">
+    <div class="photo-card-body">
+      <h4>GBV Prevention</h4>
+      <p>SHARP / GBV Sensitization Project trained 10 youth champions (each reaching 20 households) and 120 youth with GBV and ASRHR awareness.</p>
+    </div>
+  </div>
+  <div class="photo-card red-top">
+    <img src="images/food-packages.jpg" alt="Food packages for Community Iftar Program">
+    <div class="photo-card-body">
+      <h4>Community Iftar Program</h4>
+      <p>Supported 30 families in need with food packages during Ramadan (15–29 March 2026).</p>
+    </div>
+  </div>
+  <div class="photo-card red-top">
+    <img src="images/deaf-school.jpg" alt="HHTO volunteer with learners at Mandera School for the Deaf">
+    <div class="photo-card-body">
+      <h4>Mandera School for the Deaf</h4>
+      <p>Donated essentials and spent time with learners and staff on 25 June 2026, promoting inclusion and kindness.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Climate, Peace & National Policy Gallery -->
+<h3 style="margin-top: 28px; color: #14275F;">Climate Action, Peace &amp; National Policy</h3>
+<div class="photo-grid">
+  <div class="photo-card">
+    <img src="images/tree-group.jpg" alt="HHTO volunteers at tree planting">
+    <div class="photo-card-body">
+      <h4>Tree Planting Drives</h4>
+      <p>More than 10,000 trees planted by HHTO volunteers and community members, plus mosque and community clean-ups.</p>
+    </div>
+  </div>
+  <div class="photo-card">
+    <img src="images/football.jpg" alt="Youth Football Tournament">
+    <div class="photo-card-body">
+      <h4>Youth Football Tournament</h4>
+      <p>18–20 April 2026 tournament promoting teamwork and peace among young people.</p>
+    </div>
+  </div>
+  <div class="photo-card">
+    <img src="images/launch-march.jpg" alt="16 Days of Activism launch march in Mandera town">
+    <div class="photo-card-body">
+      <h4>16 Days of Activism 2026</h4>
+      <p>Joined the 25 November launch march in Mandera town against gender-based violence.</p>
+    </div>
+  </div>
+  <div class="photo-card">
+    <img src="images/climate-training.jpg" alt="Climate Policy and Advocacy Training">
+    <div class="photo-card-body">
+      <h4>Climate Policy Training</h4>
+      <p>Spoke for our community's needs at Cohort I in Nairobi (24–25 September 2026)</p>
+    </div>
+  </div>
+  <div class="photo-card">
+    <img src="images/social-protection.jpg" alt="4th Kenya Social Protection Conference 2026">
+    <div class="photo-card-body">
+      <h4>Social Protection Conference</h4>
+      <p>Participated in the 4th Kenya Social Protection Conference 2026.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SDG Badges -->
+<h3 style="margin-top: 28px; color: #14275F;">Aligned with the UN Sustainable Development Goals</h3>
+<div class="sdg-row">
+  <span class="sdg-badge" style="background:#C5192D">SDG 4 Quality Education</span>
+  <span class="sdg-badge" style="background:#FF3A21">SDG 5 Gender Equality</span>
+  <span class="sdg-badge" style="background:#3F7E44">SDG 13 Climate Action</span>
+  <span class="sdg-badge" style="background:#00689D">SDG 16 Peace, Justice &amp; Strong Institutions</span>
+  <span class="sdg-badge" style="background:#19486A">SDG 17 Partnerships for the Goals</span>
+</div>
+        <div class="section-title">
+          <h2>2026 Highlights Timeline</h2>
+          <p>Key milestones delivered between December 2025 and December 2026.</p>
+        </div>
+
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <div class="timeline-date">Dec 2025 – Feb 2026</div>
+            <div class="timeline-body">
+              <strong>SHARP / GBV Sensitization Project</strong>
+              <span>10 youth champions trained, reaching 120 youth with GBV and ASRHR awareness.</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">15 – 29 Mar 2026</div>
+            <div class="timeline-body">
+              <strong>Community Iftar Program</strong>
+              <span>Food packages distributed to 30 vulnerable households across Takaba during Ramadan.</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">18 – 20 Apr 2026</div>
+            <div class="timeline-body">
+              <strong>Youth Football Tournament</strong>
+              <span>Three-day tournament promoting talent, teamwork, and peaceful cohesion.</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">May – Jul 2026</div>
+            <div class="timeline-body">
+              <strong>School Mentorship &amp; Grade 10 Pathways</strong>
+              <span>700+ young people mentored, including 500+ Grade 10 students guided on careers and goal setting.</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">May – Jun 2026</div>
+            <div class="timeline-body">
+              <strong>Environment &amp; Inclusion Drives</strong>
+              <span>Masjid cleaning, tree planting (10,000+ trees to date), community clean-up, and visit to Mandera School for the Deaf.</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Sep – Oct 2026</div>
+            <div class="timeline-body">
+              <strong>National Policy &amp; Learning Spaces</strong>
+              <span>Climate Policy and Advocacy Training (Nairobi) and 4th Kenya Social Protection Conference 2026.</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">25 Nov – 10 Dec 2026</div>
+            <div class="timeline-body">
+              <strong>16 Days of Activism Against GBV</strong>
+              <span>Public awareness campaign and Mandera town community march under the theme "Invest to Prevent Violence Against Women and Girls."</span>
+            </div>
+          </div>
+        </div>
+
+      
+      </div>
+    </div>
+  </section>
+
+  <!-- GET INVOLVED -->
+  <section id="involved" class="tab-section">
+    <div class="band">
+      <div class="container">
+        <div class="section-title">
+          <h2>Get Involved</h2>
+          <p>Support grassroots work in Takaba through donations, volunteering, or institutional partnerships.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="info-card">
+            <h3>Donate in Kenyan Shillings (KSh)</h3>
+            <p>Select an amount below or enter a custom contribution. Donations support school mentorship, food drives, and tree planting.</p>
+            <div class="tier-grid">
+              <button class="tier-btn active" onclick="selectAmount(500, this)">KSh 500</button>
+              <button class="tier-btn" onclick="selectAmount(1000, this)">KSh 1,000</button>
+              <button class="tier-btn" onclick="selectAmount(2500, this)">KSh 2,500</button>
+              <button class="tier-btn" onclick="selectAmount(5000, this)">KSh 5,000</button>
+            </div>
+            <input type="number" id="custom-amount" placeholder="Or enter custom amount (KSh)" min="50" />
+            <button class="btn btn-red" style="width: 100%;" onclick="handleDonation()">Proceed to Support</button>
+            <p id="donation-feedback" style="margin-top: 0.75rem; font-weight: 600; color: var(--navy);"></p>
+          </div>
+
+          <div class="info-card">
+            <h3>Volunteer or Partner With Us</h3>
+            <p>Join as a community volunteer, school mentor, or partner organization. Send us your details and our team will reach out.</p>
+             <form action="https://formsubmit.co/hopehumanitytrustorganization@gmail.com" method="POST">
+  <!-- Email subject line -->
+  <input type="hidden" name="_subject" value="New HHTO Volunteer / Partner Inquiry" />
+  <!-- Disable captcha popup if you prefer -->
+  <input type="hidden" name="_captcha" value="false" />
+
+  <input type="text" name="name" placeholder="Full Name or Organization" required />
+  <input type="email" name="email" placeholder="Your Email Address" required />
+  <textarea name="message" rows="3" placeholder="How would you like to volunteer or partner with HHTO?" required></textarea>
+  <button type="submit" class="btn btn-navy" style="width: 100%;">Send Message</button>
+</form>
+            <p id="inquiry-feedback" style="margin-top: 0.75rem; font-weight: 600; color: var(--navy);"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="tab-section">
+    <div class="band">
+      <div class="container">
+        <div class="section-title">
+          <h2>Contact Us</h2>
+          <p>Reach out to Hope Humanity Trust Organization for inquiries, partnerships, or support.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="contact-card">
+            <h3>Phone / WhatsApp</h3>
+            <p><a href="tel:+254115797815">+254 115 797 815</a></p>
+          </div>
+
+          <div class="contact-card">
+            <h3>Email</h3>
+            <p><a href="mailto:hopehumanitytrustorganization@gmail.com">hopehumanitytrustorganization@gmail.com</a></p>
+          </div>
+
+          <div class="contact-card">
+            <h3>Mailing Address</h3>
+            <p>P.O. Box 38-70303, Takaba, Mandera West, Mandera County, Kenya</p>
+          </div>
+
+          <div class="contact-card">
+            <h3>Registration Details</h3>
+            <p>Registered Community-Based Organization<br /><strong>Reg. No. DSD/9/39/02/157043</strong></p>
+          </div>
+
+          <div class="contact-card">
+  <h3>Social Media</h3>
+  <p>
+    <a href="https://www.facebook.com/hope_humanity_trust_org" target="_blank" rel="noopener">Facebook: @hope_humanity_trust_org</a><br />
+    <a href="https://www.instagram.com/hope_humanity_trust" target="_blank" rel="noopener">Instagram: @hope_humanity_trust</a><br />
+    <a href="https://x.com/TrustHope137641" target="_blank" rel="noopener">X: @TrustHope137641</a><br />
+    <a href="https://www.tiktok.com/@hope_humanity_trust_org" target="_blank" rel="noopener">TikTok: @hope_humanity_trust_org</a>
+  </p>
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>Hope Humanity Trust Organization (HHTO)</strong> | Where Humanity Stands, Hope Rises</p>
+    <p>Reg. No. DSD/9/39/02/157043 | Takaba, Mandera West, Mandera County, Kenya | &copy; 2026 HHTO</p>
+  </footer>
+<!-- Lightbox Popup -->
+<div id="lightbox" class="lightbox-overlay" onclick="closeLightbox()">
+  <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+  <img id="lightbox-img" src="" alt="Full size photo" onclick="event.stopPropagation()">
+  <div id="lightbox-caption" class="lightbox-caption"></div>
+</div>
+  <script>
+    // =========================================================
+    // EASY EDIT: Update these 4 impact numbers anytime here!
+    // =========================================================
+    const IMPACT_STATS = [
+      { id: "stat-1", num: "700+",    label: "Youth Mentored" },
+      { id: "stat-2", num: "500+",    label: "Grade 10 Students Guided" },
+      { id: "stat-3", num: "14",      label: "2026 Projects Completed" },
+      { id: "stat-4", num: "10,000+", label: "Trees Planted to Date" }
+    ];
+
+    IMPACT_STATS.forEach(item => {
+      document.getElementById(item.id + "-num").textContent = item.num;
+      document.getElementById(item.id + "-label").textContent = item.label;
+    });
+
+    // Tab navigation
+    function openTab(tabId) {
+      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+
+      document.getElementById(tabId).classList.add("active");
+      const activeBtn = Array.from(document.querySelectorAll(".nav-btn"))
+        .find(b => b.getAttribute("onclick").includes("'" + tabId + "'"));
+      if (activeBtn) activeBtn.classList.add("active");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Donation amount selection
+    let selectedAmount = 500;
+    function selectAmount(amount, btn) {
+      selectedAmount = amount;
+      document.getElementById("custom-amount").value = "";
+      document.querySelectorAll(".tier-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function handleDonation() {
+      const custom = document.getElementById("custom-amount").value;
+      const finalAmount = custom && Number(custom) > 0 ? Number(custom) : selectedAmount;
+      document.getElementById("donation-feedback").textContent =
+        "To complete your KSh " + finalAmount.toLocaleString() +
+        " donation, please contact us on Phone/WhatsApp (+254 115 797 815) for official payment details.";
+    }
+
+    // Volunteer / Partner form feedback
+    function handleInquiry(event) {
+      event.preventDefault();
+      const name = document.getElementById("inq-name").value.trim();
+      const email = document.getElementById("inq-email").value.trim();
+      const msg = document.getElementById("inq-message").value.trim();
+
+      const subject = encodeURIComponent("HHTO Volunteer / Partner Inquiry from " + name);
+      const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + msg);
+      window.location.href = "mailto:hopehumanitytrustorganization@gmail.com?subject=" + subject + "&body=" + body;
+
+      document.getElementById("inquiry-feedback").textContent =
+        "Opening your email app to send your message to hopehumanitytrustorganization@gmail.com.";
+      event.target.reset();
+    }
+    // Auto-attach click-to-zoom to all Impact gallery photos
+document.querySelectorAll('.photo-card img').forEach(img => {
+  img.addEventListener('click', () => {
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-caption');
+    const cardTitle = img.closest('.photo-card').querySelector('h4');
+    lbImg.src = img.src;
+    lbCap.textContent = cardTitle ? cardTitle.textContent : img.alt;
+    lightbox.classList.add('active');
+  });
+});
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+}
+
+// Allow closing with Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeLightbox();
+});
+  </script>
+</body>
+</html>
